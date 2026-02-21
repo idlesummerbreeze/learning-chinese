@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chinesisch Vokabel-Trainer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🇨🇳 Chinesisch Vokabel-Trainer</h1>
+        
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-button active" onclick="showTab('add')">Vokabel hinzufügen</button>
+            <button class="tab-button" onclick="showTab('quiz')">Vokabel abfragen</button>
+            <button class="tab-button" onclick="showTab('list')">Alle Vokabeln</button>
+        </div>
+
+        <!-- Tab: Vokabel hinzufügen -->
+        <div id="tab-add" class="tab-content active">
+            <div class="card">
+                <h2>Neue Vokabel hinzufügen</h2>
+                <form id="add-vocab-form">
+                    <div class="form-group">
+                        <label for="chinese-input">Chinesisches Wort (汉字):</label>
+                        <input type="text" id="chinese-input" required placeholder="z.B. 你好">
+                    </div>
+                    <div class="form-group">
+                        <label for="german-input">Deutsche Übersetzung:</label>
+                        <input type="text" id="german-input" placeholder="z.B. Hallo">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Hinzufügen</button>
+                </form>
+                <div id="add-result" class="result"></div>
+            </div>
+        </div>
+
+        <!-- Tab: Vokabel abfragen -->
+        <div id="tab-quiz" class="tab-content">
+            <div class="card">
+                <h2>Vokabel abfragen</h2>
+                
+                <!-- Quiz-Modi -->
+                <div class="quiz-mode">
+                    <label>Was soll verdeckt werden?</label>
+                    <div class="radio-group">
+                        <label>
+                            <input type="radio" name="quiz-mode" value="pinyin" checked>
+                            Nur Pinyin verdecken
+                        </label>
+                        <label>
+                            <input type="radio" name="quiz-mode" value="chinese">
+                            Nur Schriftzeichen verdecken
+                        </label>
+                        <label>
+                            <input type="radio" name="quiz-mode" value="both">
+                            Beides verdecken
+                        </label>
+                    </div>
+                </div>
+
+                <button onclick="loadQuizVocabulary()" class="btn btn-primary">Neue Vokabel</button>
+
+                <div id="quiz-container" class="quiz-card" style="display: none;">
+                    <div class="quiz-item">
+                        <label>Deutsche Übersetzung:</label>
+                        <div id="quiz-german" class="quiz-value"></div>
+                    </div>
+                    
+                    <div class="quiz-item">
+                        <label>Chinesisch (汉字):</label>
+                        <div id="quiz-chinese" class="quiz-value"></div>
+                    </div>
+                    
+                    <div class="quiz-item">
+                        <label>Pinyin:</label>
+                        <div id="quiz-pinyin" class="quiz-value"></div>
+                    </div>
+
+                    <button onclick="revealAnswer()" class="btn btn-secondary" id="reveal-btn">Antwort aufdecken</button>
+                </div>
+
+                <div id="quiz-message" class="result"></div>
+            </div>
+        </div>
+
+        <!-- Tab: Alle Vokabeln -->
+        <div id="tab-list" class="tab-content">
+            <div class="card">
+                <h2>Alle Vokabeln</h2>
+                <button onclick="loadAllVocabulary()" class="btn btn-secondary">Liste aktualisieren</button>
+                <div id="vocab-list" class="vocab-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
